@@ -1,0 +1,28 @@
+import 'package:flutter/material.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'core/theme/app_theme.dart';
+import 'features/menu/presentation/screens/menu_screen.dart';
+
+import 'features/settings/presentation/providers/settings_controller.dart';
+
+void main() {
+  runApp(const ProviderScope(child: SudokuMasterApp()));
+}
+
+class SudokuMasterApp extends ConsumerWidget {
+  const SudokuMasterApp({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final settingsState = ref.watch(settingsControllerProvider);
+
+    return MaterialApp(
+      title: 'Sudoku Master',
+      theme: AppTheme.lightTheme,
+      darkTheme: AppTheme.darkTheme,
+      themeMode: settingsState.themeMode,
+      home: const MenuScreen(),
+      debugShowCheckedModeBanner: false,
+    );
+  }
+}
